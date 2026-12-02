@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.koaque/loquela-remote",
+  "title": "Loquela Remote",
+  "description": "Private speech-to-text: English plus 24 European languages, speaker labels and word timings.",
+  "websiteUrl": "https://api.getloquela.com",
+  "version": "1.1.1",
+  "icons": [
+    {
+      "src": "https://www.getloquela.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.getloquela.com/mcp"
+    }
+  ]
+}

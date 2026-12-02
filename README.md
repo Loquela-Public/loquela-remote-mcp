@@ -1,0 +1,128 @@
+# Loquela Remote MCP server
+
+Private speech-to-text for AI assistants and agents: English plus 24 European languages, with speaker labels and word timings.
+
+[![Loquela Remote MCP connector](https://glama.ai/mcp/connectors/io.github.koaque/loquela-remote/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.koaque/loquela-remote)
+
+This repository holds the connection details for [Loquela Remote](https://api.getloquela.com), a hosted MCP server made by Praxis Dynamics LLC. There is nothing to install or build here: the server runs at the address below, and its code is not public. Loquela Remote is a paid service (monthly plans or prepaid minutes) in open beta for customers in the United States.
+
+## Server
+
+| | |
+|---|---|
+| URL | `https://api.getloquela.com/mcp` |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth in clients with a Connect button (Claude, ChatGPT), or an API key sent as `Authorization: Bearer lqr_...` in clients that take headers. Create keys on your [account page](https://api.getloquela.com/account). |
+| Official MCP Registry | `io.github.koaque/loquela-remote` |
+
+## Set it up
+
+### Claude and ChatGPT
+
+Add a custom connector with the URL above and press Connect. You sign in to Loquela Remote and approve access; no key is copied. In ChatGPT this needs developer mode for connectors.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http loquela https://api.getloquela.com/mcp \
+  --header "Authorization: Bearer lqr_..."
+```
+
+Leave out `--header` to sign in to Loquela Remote when Claude Code connects.
+
+### Cursor
+
+`.cursor/mcp.json` in your project, or `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "loquela": {
+      "url": "https://api.getloquela.com/mcp",
+      "headers": { "Authorization": "Bearer lqr_..." }
+    }
+  }
+}
+```
+
+### VS Code
+
+`.vscode/mcp.json`. VS Code asks for the key once and stores it, so it stays out of the file:
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "loquela-api-key",
+      "description": "Loquela Remote API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "loquela": {
+      "type": "http",
+      "url": "https://api.getloquela.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:loquela-api-key}" }
+    }
+  }
+}
+```
+
+### Codex
+
+```bash
+export LOQUELA_API_KEY=lqr_...
+codex mcp add loquela --url https://api.getloquela.com/mcp --bearer-token-env-var LOQUELA_API_KEY
+```
+
+### Other clients
+
+Any client that speaks Streamable HTTP and can send an `Authorization` header works. [`.mcp.json`](.mcp.json) in this repository has the server entry.
+
+## Tools
+
+A hosted MCP server cannot read files on your computer, so audio reaches it in one of three ways.
+
+| Tool | Use it for |
+|---|---|
+| `transcribe_url` | Audio or video at a public https link. It is fetched once, transcribed in memory and discarded. |
+| `create_upload_link` | A one-time upload link, valid for 15 minutes. An agent with a shell uploads with `curl -T file.m4a "<link>"`; a person can open the link and choose a file. |
+| `transcribe_upload` | Transcribes what was sent to an upload link. The upload is erased afterwards, or after 15 minutes if unused. |
+| `transcribe_audio` | Short clips sent inline as base64 (up to 8 MB). |
+| `get_usage` | Minutes left on your plan and prepaid balance. |
+
+The transcribe tools take `word_timestamps` (per-word times), `speakers` (speaker labels, `Speaker A: ...`) and `written_numbers` (numbers as digits unless set to `false`). Files up to 100 MB and 3 hours.
+
+Full reference: [MCP docs](https://docs.getloquela.com/remote/mcp).
+
+## Languages
+
+English, plus Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian. One language per recording. English works from the start; turn the others on under **Languages** on your account page, and the MCP tools then use your account's default language.
+
+## Your audio
+
+Audio is processed in memory on hardware we own in North Carolina and erased when the text is back. It is not stored and not used for training, and no other AI company is in the path. Details: [How your audio is handled](https://api.getloquela.com/privacy-design).
+
+## Pricing and availability
+
+Monthly plans or pay-as-you-go minutes, counted by the second; speaker labels cost nothing extra. Current prices: [api.getloquela.com/pricing](https://api.getloquela.com/pricing). Open beta, for customers in the United States.
+
+## Staying safe
+
+The only Loquela Remote MCP server is `https://api.getloquela.com/mcp`. There is no package to install. Anything that calls itself Loquela and asks you to install something is not us.
+
+## Links
+
+- Website: https://api.getloquela.com
+- Docs: https://docs.getloquela.com/remote
+- Status: https://www.getloquela.com/status
+- Privacy: https://api.getloquela.com/legal/privacy
+- Terms: https://api.getloquela.com/legal/terms
+- Support: https://www.getloquela.com/support
+
+Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.koaque/loquela-remote), [Glama](https://glama.ai/mcp/connectors/io.github.koaque/loquela-remote) and [MCPize](https://mcpize.com/mcp/loquela-remote). The same transcription is on [Apify](https://apify.com/loquela/speech-to-text) and [RapidAPI](https://rapidapi.com/JackKochen/api/loquela-remote1), billed there.
+
+## About this repository
+
+Connection details only. The configuration snippets and JSON files here may be copied and used freely. Loquela Remote itself is a paid, closed-source service by Praxis Dynamics LLC.

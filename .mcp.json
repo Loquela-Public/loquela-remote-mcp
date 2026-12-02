@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "loquela-remote": {
+      "type": "http",
+      "url": "https://api.getloquela.com/mcp"
+    }
+  }
+}
