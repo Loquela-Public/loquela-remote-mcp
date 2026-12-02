@@ -1,0 +1,10 @@
+{
+  "name": "loquela-remote",
+  "version": "1.1.1",
+  "description": "Private speech-to-text for AI assistants and agents: English plus 24 European languages, with speaker labels and word timings. Hosted MCP server; paid plans or prepaid minutes.",
+  "mcpServers": {
+    "loquela-remote": {
+      "httpUrl": "https://api.getloquela.com/mcp"
+    }
+  }
+}

@@ -76,9 +76,50 @@ export LOQUELA_API_KEY=lqr_...
 codex mcp add loquela --url https://api.getloquela.com/mcp --bearer-token-env-var LOQUELA_API_KEY
 ```
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/loquela-public/loquela-remote-mcp
+```
+
+Gemini CLI signs you in through your browser the first time it connects. The extension is [`gemini-extension.json`](gemini-extension.json).
+
+### Hermes Agent
+
+Add to `~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  loquela-remote:
+    url: https://api.getloquela.com/mcp
+    auth: oauth
+```
+
+Then run `hermes mcp login loquela-remote` and start a new session.
+
+### OpenClaw
+
+Add the server to your OpenClaw config:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "loquela-remote": {
+        "url": "https://api.getloquela.com/mcp",
+        "transport": "streamable-http",
+        "auth": "oauth"
+      }
+    }
+  }
+}
+```
+
+Then run `openclaw mcp login loquela-remote` while the Gateway runs.
+
 ### Other clients
 
-Any client that speaks Streamable HTTP and can send an `Authorization` header works. [`.mcp.json`](.mcp.json) in this repository has the server entry.
+Any client that speaks Streamable HTTP and can send an `Authorization` header works. [`.mcp.json`](.mcp.json) in this repository has the server entry. The repository is also a Claude Code plugin ([`.claude-plugin/plugin.json`](.claude-plugin/plugin.json)) and an [Agent Plugins](https://agent-plugins.org) package ([`plugin.json`](plugin.json), [`mcp.json`](mcp.json)).
 
 ## Tools
 
