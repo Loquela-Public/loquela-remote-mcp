@@ -137,6 +137,24 @@ The transcribe tools take `word_timestamps` (per-word times), `speakers` (speake
 
 Full reference: [MCP docs](https://docs.getloquela.com/remote/mcp).
 
+## Tool reference
+
+How each tool reads or changes your account, for clients and directories that ask apps to classify their tools.
+
+| Tool | Class | Inputs | Returns | Side effects |
+|---|---|---|---|---|
+| `transcribe_url` | Write | `url` (public https link), `word_timestamps`, `speakers`, `written_numbers` | Transcript text (one line per speaker turn with `speakers`), or JSON with `text`, `duration_seconds`, `partial`, `speaker_labels` and `words` when `word_timestamps` is true | Downloads the file once and uses the account's minutes for the audio transcribed |
+| `transcribe_audio` | Write | `audio_base64` (up to 8 MB; a `data:` URL also works), same options | Same as `transcribe_url` | Uses the account's minutes |
+| `create_upload_link` | Write | none | `upload_id`, `upload_url`, `expires_at`, `how_to_upload` | Creates a one-time upload link valid for 15 minutes; up to 5 open at once; uses no minutes |
+| `transcribe_upload` | Write | `upload_id`, same options | Same as `transcribe_url` | Uses the account's minutes and erases the upload |
+| `get_usage` | Read | none | JSON with the plan, plan minutes used this period, prepaid minutes left and when they expire | None |
+
+- **Money:** no tool buys a plan or minutes, sends anything to anyone, or shares data. Transcription spends minutes the account already has. If the account owner has turned on automatic top-up, a transcription that takes the balance below their chosen threshold leads to a top-up charge to their saved card, for the amount they set, through Stripe.
+- **Charging:** only audio that was transcribed is charged. A request that fails, times out or is cancelled uses no minutes, and its error says so.
+- **Status:** each transcription is one call that returns the transcript or an error; nothing is queued for later. A partial result says `[Part of the audio could not be transcribed.]` (or `partial: true` in JSON).
+- **Limits:** up to 100 MB and 3 hours per file. MCP messages per minute and transcriptions at a time depend on the plan: pay as you go and Starter 30 and 2, Pro 60 and 4, Business 120 and 8.
+- **Errors:** every error message ends with `Help:` and a link to its entry in the [error reference](https://docs.getloquela.com/remote/errors). The common ones: `invalid_api_key` (not signed in), `insufficient_quota` (no minutes left), `concurrency_limit` and `rate_limit_exceeded` (too many at once or in a minute; the message says when to retry), `server_busy` (retry shortly), `download_failed`, `file_too_large`, `audio_too_long`, `unsupported_format`, `invalid_audio`, `upload_pending`, `upload_link_expired`, `too_many_upload_links`.
+
 ## Languages
 
 English, plus Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian. One language per recording. English works from the start; turn the others on under **Languages** on your account page, and the MCP tools then use your account's default language.
