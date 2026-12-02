@@ -9,7 +9,7 @@
     "url": "https://api.getloquela.com/"
   },
   "homepage": "https://api.getloquela.com/",
-  "repository": "https://github.com/koaque/loquela-remote-mcp",
+  "repository": "https://github.com/loquela-public/loquela-remote-mcp",
   "keywords": [
     "transcription",
     "speech-to-text",
