@@ -118,9 +118,31 @@ Add the server to your OpenClaw config:
 
 Then run `openclaw mcp login loquela-remote` while the Gateway runs.
 
+### Antigravity
+
+Install this repository as a plugin:
+
+```bash
+agy plugin install https://github.com/Loquela-Public/loquela-remote-mcp
+```
+
+Or add the server to `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "loquela": {
+      "serverUrl": "https://api.getloquela.com/mcp"
+    }
+  }
+}
+```
+
+Antigravity signs you in to Loquela Remote through your browser the first time it connects. In the Antigravity App, use **Authenticate** next to the server under Customizations, Installed, MCP Servers.
+
 ### Other clients
 
-Any client that speaks Streamable HTTP and can send an `Authorization` header works. [`.mcp.json`](.mcp.json) in this repository has the server entry. The repository is also a Claude Code plugin ([`.claude-plugin/plugin.json`](.claude-plugin/plugin.json)) and an [Agent Plugins](https://agent-plugins.org) package ([`plugin.json`](plugin.json), [`mcp.json`](mcp.json)).
+Any client that speaks Streamable HTTP and can send an `Authorization` header works. [`.mcp.json`](.mcp.json) in this repository has the server entry. The repository is also a Claude Code plugin ([`.claude-plugin/plugin.json`](.claude-plugin/plugin.json)), an Antigravity plugin ([`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json), [`mcp_config.json`](mcp_config.json)) and an [Agent Plugins](https://agent-plugins.org) package ([`plugin.json`](plugin.json), [`mcp.json`](mcp.json)).
 
 ## Tools
 
