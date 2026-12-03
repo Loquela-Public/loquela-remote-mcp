@@ -3,6 +3,7 @@
 Private speech-to-text for AI assistants and agents: English plus 24 European languages, with speaker labels and word timings.
 
 [![Loquela Remote MCP connector](https://glama.ai/mcp/connectors/io.github.koaque/loquela-remote/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.koaque/loquela-remote)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/koaque/loquela-remote-mcp)
 
 This repository holds the connection details for [Loquela Remote](https://api.getloquela.com), a hosted MCP server made by Praxis Dynamics LLC. There is nothing to install or build here: the server runs at the address below, and its code is not public. Loquela Remote is a paid service (monthly plans or prepaid minutes) in open beta for customers in the United States.
 
@@ -180,7 +181,7 @@ The only Loquela Remote MCP server is `https://api.getloquela.com/mcp`. There is
 - Terms: https://api.getloquela.com/legal/terms
 - Support: https://www.getloquela.com/support
 
-Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.koaque/loquela-remote), [Glama](https://glama.ai/mcp/connectors/io.github.koaque/loquela-remote) and [MCPize](https://mcpize.com/mcp/loquela-remote). The same transcription is on [Apify](https://apify.com/loquela/speech-to-text) and [RapidAPI](https://rapidapi.com/JackKochen/api/loquela-remote1), billed there.
+Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.koaque/loquela-remote), [Glama](https://glama.ai/mcp/connectors/io.github.koaque/loquela-remote), [MCPize](https://mcpize.com/mcp/loquela-remote) and [mcpservers.org](https://mcpservers.org/servers/koaque/loquela-remote-mcp). The same transcription is on [Apify](https://apify.com/loquela/speech-to-text) and [RapidAPI](https://rapidapi.com/JackKochen/api/loquela-remote1), billed there.
 
 ## About this repository
 
